@@ -1,0 +1,43 @@
+<h1>Please enter your name and pick the Sectors you are currently involved in.</h1>
+
+<form (ngSubmit)="submit()" [formGroup]="form" novalidate>
+  <label>Name:</label>
+  <input type="text" formControlName="name" />
+  <div class="err" *ngIf="invalid('name')">Name is required.</div>
+
+  <label>Sectors:</label>
+
+  <div class="toolbar">
+    <button type="button" (click)="clearAll()" [disabled]="selectedSet().size === 0">Clear all</button>
+  </div>
+
+  <div class="listbox" role="listbox" aria-multiselectable="true">
+    <label class="row" *ngFor="let o of flatOptions()">
+      <input type="checkbox"
+             [checked]="selectedSet().has(o.id)"
+             (change)="toggle(o.id)" />
+      <span class="indent" [style.--d]="o.depth">{{ o.name }}</span>
+    </label>
+  </div>
+
+  <div class="hint">
+    Selected: <strong>{{ selectedNames().length }}</strong>
+  </div>
+  <ul class="selected" *ngIf="selectedNames().length">
+    <li *ngFor="let n of selectedNames()">{{ n }}</li>
+  </ul>
+
+  <div class="err" *ngIf="invalid('sectors')">Pick at least one sector.</div>
+
+  <label class="agree">
+    <input type="checkbox" formControlName="agree" />
+    <span>Agree to our policies</span>
+  </label>
+  <div class="err" *ngIf="invalid('agree')">You must agree to terms.</div>
+
+  <button type="submit" [disabled]="saving()">{{ saving() ? 'Saving…' : 'Save' }}</button>
+
+  <p *ngIf="loading()">Loading…</p>
+  <p class="ok" *ngIf="ok()">{{ ok() }}</p>
+  <p class="err" *ngIf="error()">{{ error() }}</p>
+</form>

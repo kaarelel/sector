@@ -1,0 +1,2 @@
+ALTER TABLE user_submission ADD COLUMN IF NOT EXISTS agreement_note TEXT;
+ALTER TABLE user_submission ADD COLUMN IF NOT EXISTS agreed_at TIMESTAMP NULL;

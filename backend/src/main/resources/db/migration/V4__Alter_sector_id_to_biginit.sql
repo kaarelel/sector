@@ -1,0 +1,3 @@
+ALTER TABLE sector
+    ALTER COLUMN id TYPE BIGINT;
+

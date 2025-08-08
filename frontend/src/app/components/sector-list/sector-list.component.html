@@ -1,0 +1,8 @@
+<section>
+  <h2>Sectors</h2>
+  <p *ngIf="loading()">Loading…</p>
+  <p *ngIf="!loading() && error()" class="error">{{ error() }}</p>
+  <ul *ngIf="!loading() && !error()">
+    <li *ngFor="let s of sectors">{{ s.name }}</li>
+  </ul>
+</section>
